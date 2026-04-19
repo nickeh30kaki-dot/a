@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>3秒おき通知ボム</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 100px; background: #eef; }
+        button { 
+            padding: 30px 60px; font-size: 24px; cursor: pointer; 
+            background: #007bff; color: white; border: none; border-radius: 15px;
+            box-shadow: 0 8px #0056b3;
+        }
+        button:active { box-shadow: 0 2px #0056b3; transform: translateY(4px); }
+        #status { margin-top: 30px; font-size: 1.2rem; color: #555; }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 3秒おき通知システム</h1>
+    <p>ボタンを押すと3秒に1回のペースで通知が飛びますww</p>
+    
+    <button id="bomber-btn">連打スタート！</button>
+    <div id="status">待機中...</div>
+
+    <script>
+        const btn = document.getElementById('bomber-btn');
+        const status = document.getElementById('status');
+        let count = 0;
+
+        btn.addEventListener('click', () => {
+            // 通知の許可をもらう
+            Notification.requestPermission().then(permission => {
+                if (permission === 'granted') {
+                    status.innerText = "連打開始しました！3秒ごとにチェックしてねww";
+                    btn.disabled = true; // 二重押し防止
+                    btn.style.background = "#ccc";
+                    btn.style.boxShadow = "none";
+                    
+                    startBomber();
+                } else {
+                    alert("通知を許可してくれないと動かせないよ！設定を見てね。");
+                }
+            });
+        });
+
+        function startBomber() {
+            // 3000ミリ秒 = 3秒
+            setInterval(() => {
+                count++;
+                new Notification(`通知 ${count}回目`, {
+                    body: `${count}回目のお知らせだお！( ^ω^)`,
+                    icon: "https://via.placeholder.com/128/007bff/ffffff?text=BOMB" 
+                });
+                status.innerText = `現在 ${count} 回送信済み...`;
+            }, 3000); 
+        }
+    </script>
+</body>
+</html>
